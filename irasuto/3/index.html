@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Feeling sick in Japan?</title><link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared.css"><link rel="stylesheet" href="../guide.css">
+<style>.il{display:block;object-fit:contain}.chip{padding-left:6px}.chip .il{width:32px;height:32px;border-radius:50%;background:#fff;padding:2px}
+.chip[aria-pressed=true] svg{display:none}
+#go{gap:10px}#go .il{width:30px;height:30px;border-radius:50%;background:#fff;padding:2px}
+#go[aria-disabled=true] .il{opacity:.5}
+.show-top .il{width:40px;height:40px}
+.show-top .lab{flex:1;margin-left:10px}
+.srow{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.srow .il{width:96px;height:96px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px}
+.srow .say{font-size:26px}
+.srow .say-ro{margin:2px 0 0}
+.mh{display:flex;align-items:center;gap:10px;margin-top:22px}.mh .il{width:36px;height:36px}.mh .lab{color:var(--sub)}</style></head><body><div class="app"><header><p class="lab">Pharmacy guide · Japan</p><h1>Feeling sick in Japan?</h1><p class="lede">Pick what hurts. Your phone turns into a picture card for the pharmacist.</p><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input id="q" type="search" placeholder="Type a symptom — fever, throat, 熱…" autocomplete="off" enterkeyhint="search" aria-label="Search symptoms"></label>
+<ul class="chips" id="chips"></ul></header><div id="res" aria-live="polite"></div><section class="ch" id="phrases"><p class="lab">Phrases</p><hr class="rule"><div id="ph"></div></section>
+<section class="ch" id="doctor"><p class="lab">When to see a doctor</p><hr class="rule"><div id="tiers"></div></section>
+<section class="ch" id="emergency"><p class="lab">Emergency</p><hr class="rule"><div id="ct"></div></section>
+<section class="ch" id="disc"><p class="lab">Disclaimer</p><hr class="rule"><p class="disc" id="d0"></p>
+<p class="credit">Illustrations: いらすとや (irasutoya.com)</p></section>
+<div class="bar"><button class="b-show" id="go" aria-disabled="true"><img class="il " src="../img/showphone.webp" alt="" decoding="async"><span class="t">Show to pharmacist (0)</span></button><button class="b-sos" data-sos>SOS</button></div>
+<div class="show" id="show" role="dialog" aria-modal="true" aria-label="Show to pharmacist"><div class="show-in showcard" id="sc"></div></div>
+</div>
+<script src="../../data.js"></script><script>window.V={
+chip:(s,on,dim)=>`<li><button class="chip${dim?' dim':''}" data-chip="${s.id}" aria-pressed="${on}">${pic(s.id)}${esc(s.en)} <span class="ja">${esc(s.ja)}</span></button></li>`,
+card:(ss,meds)=>`<div class="show-top">${pic('pharmacist')}<p class="lab">Show this to the pharmacist</p><button class="close" id="x">Close</button></div>
+<div style="margin-top:8px;border-top:2px solid var(--ink)">${ss.map(s=>`<div class="srow">${pic(s.id)}<div><p class="say">${esc(s.say.ja)}</p><p class="say-ro">${esc(s.say.ro)}</p></div></div>`).join('')}</div>
+<p class="ask">${esc(H.ask.ja)}</p><p class="say-ro">${esc(H.ask.ro)}</p>
+<div class="mh">${pic('pills')}<p class="lab">I was thinking of</p></div>
+<ul class="mlist">${meds.map(m=>`<li><div class="med-ja">${esc(m.ja)}</div></li>`).join('')}</ul>
+<p class="disc" style="margin-top:18px">${esc(H.disclaimer)}</p>`};</script><script src="../guide.js"></script>
+</body></html>

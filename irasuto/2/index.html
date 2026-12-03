@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Feeling sick in Japan?</title><link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared.css"><link rel="stylesheet" href="../guide.css">
+<style>.il{display:block;object-fit:contain}.op{display:grid;grid-template-columns:1fr 132px;align-items:end;gap:12px;margin:0 0 16px;padding:18px 16px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.op .il{width:132px;height:120px}
+.op figcaption{display:flex;flex-direction:column;gap:4px}
+.op .no{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--acc)}
+.op .tt{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
+.op .ss{font-size:14px;color:var(--sub);line-height:1.4}
+#emergency .op .no{color:var(--sos)}
+header .op{margin-top:24px}
+.op+.lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style></head><body><div class="app"><header><p class="lab">Pharmacy guide · Japan</p><h1>Feeling sick in Japan?</h1><p class="lede">Pick what hurts. See common medicines and show your phone to the pharmacist.</p><figure class="op"><figcaption><span class="no">01</span><span class="tt">Find your medicine</span><span class="ss">Search or tap a symptom.</span></figcaption><img class="il " src="../img/pharmacy.webp" alt="" decoding="async"></figure><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input id="q" type="search" placeholder="Type a symptom — fever, throat, 熱…" autocomplete="off" enterkeyhint="search" aria-label="Search symptoms"></label>
+<ul class="chips" id="chips"></ul></header><div id="res" aria-live="polite"></div><section class="ch" id="phrases"><figure class="op"><figcaption><span class="no">02</span><span class="tt">At the counter</span><span class="ss">Point at a phrase, or read it out.</span></figcaption><img class="il " src="../img/pharmacist.webp" alt="" decoding="async"></figure><p class="lab">Phrases</p><hr class="rule"><div id="ph"></div></section>
+<section class="ch" id="doctor"><figure class="op"><figcaption><span class="no">03</span><span class="tt">Pharmacy or doctor?</span><span class="ss">Signs that medicine is not enough.</span></figcaption><img class="il " src="../img/doctor.webp" alt="" decoding="async"></figure><p class="lab">When to see a doctor</p><hr class="rule"><div id="tiers"></div></section>
+<section class="ch" id="emergency"><figure class="op"><figcaption><span class="no">04</span><span class="tt">Emergency</span><span class="ss">Free numbers. Tap to call.</span></figcaption><img class="il " src="../img/ambulance.webp" alt="" decoding="async"></figure><p class="lab">Emergency</p><hr class="rule"><div id="ct"></div></section>
+<section class="ch" id="disc"><p class="lab">Disclaimer</p><hr class="rule"><p class="disc" id="d0"></p>
+<p class="credit">Illustrations: いらすとや (irasutoya.com)</p></section>
+<div class="bar"><button class="b-show" id="go" aria-disabled="true"><span class="t">Show to pharmacist (0)</span></button><button class="b-sos" data-sos>SOS</button></div>
+<div class="show" id="show" role="dialog" aria-modal="true" aria-label="Show to pharmacist"><div class="show-in showcard" id="sc"></div></div>
+</div>
+<script src="../../data.js"></script><script>window.V={};</script><script src="../guide.js"></script>
+</body></html>
