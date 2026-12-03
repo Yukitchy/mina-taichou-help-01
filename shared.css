@@ -1,0 +1,16 @@
+/* 共通: 白地＋墨＋薬局グリーン1色、緊急だけ赤。案ごとの差は骨格だけ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#F7F7F4;--card:#fff;--ink:#1D2522;--sub:#5E6A66;--line:#E2E4DF;--acc:#0B7A55;--acc-soft:#E3F2EA;--sos:#C8362B;--sos-soft:#FBE9E6;--warn:#9A6400;--warn-soft:#FFF4DC;
+--f-b:"Inter",system-ui,sans-serif;--f-j:"Noto Sans JP","Hiragino Sans",sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-b);-webkit-font-smoothing:antialiased}
+.app{position:relative;max-width:440px;min-height:100dvh;margin:0 auto;background:var(--bg)}
+@media (min-width:600px){html{background:#E9EBE6}.app{box-shadow:0 0 0 1px var(--line),0 30px 80px #1D25221a}}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3{margin:0;letter-spacing:-.015em}
+.ja{font-family:var(--f-j);font-feature-settings:"palt"}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.disc{font-size:12px;line-height:1.5;color:var(--sub)}
+/* 見せる画面の日本語は文節でだけ折る（ZWSPを折り位置に。長い薬名はanywhereで逃がす） */
+.showcard{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Feeling sick in Japan? Quick check</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+:root{--r:14px;--pad:20px}
+.top{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 var(--pad)}
+.back{display:flex;align-items:center;gap:4px;min-height:44px;min-width:44px;margin-left:-10px;padding:0 10px;color:var(--sub);font-size:14px;font-weight:500}
+.back[hidden]{visibility:hidden;display:flex}
+.soslink{display:flex;align-items:center;min-height:44px;padding:0 12px;margin-right:-12px;font-size:13px;font-weight:600;color:var(--sos)}
+.sosdot{width:8px;height:8px;border-radius:50%;background:var(--sos);margin-right:8px}
+.bar{height:3px;margin:0 var(--pad);background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s var(--ease)}
+.scr{padding:28px var(--pad) 40px;animation:in .2s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.kick{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.scr h1{font-size:26px;line-height:1.25;font-weight:700;margin:8px 0 6px}
+.lead{margin:0 0 22px;color:var(--sub);font-size:15px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:12px 16px;margin-bottom:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-align:left;font-size:15px;font-weight:500}
+.opt.sos{border-color:#E9B8B2;background:var(--sos-soft);color:#7E1F17}
+.opt svg{flex:none;color:var(--sub)}
+.opt.sos svg{color:var(--sos)}
+.none{margin-top:14px;background:var(--ink);color:#fff;border-color:var(--ink);justify-content:center;font-weight:600;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{display:flex;align-items:center;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);font-weight:500;font-size:15px;transition:background .15s,border-color .15s}
+.chip[aria-pressed=true]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);font-weight:600}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn.acc{background:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.band{border-radius:var(--r);padding:16px;margin-bottom:20px;background:var(--warn-soft);color:#5C3B00;border:1px solid #E8D3A0}
+.band h2{font-size:17px;color:var(--warn);margin-bottom:6px}
+.band ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.sym{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:22px 0 8px}
+.med{padding:12px 0;border-top:1px solid var(--line)}
+.med:first-of-type{border-top:0;padding-top:0}
+.med-ja{font:700 22px/1.3 var(--f-j)}
+.med small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.see{font-size:13px;color:var(--sub);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.see b{color:var(--warn)}
+.disc{margin:16px 0}
+details{border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-top:12px}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+.ph{padding:12px 16px;border-top:1px solid var(--line)}
+.ph p{margin:0}.ph .en{font-size:13px;color:var(--sub)}.ph .pj{font:700 20px/1.4 var(--f-j);margin-top:2px}.ph .ro{font-size:12px;color:var(--sub)}
+.tiers{margin-top:12px}
+.tier{padding:12px 16px;border-radius:var(--r);margin-bottom:8px;font-size:14px}
+.tier b{display:block;font-size:13px;margin-bottom:4px}.tier ul{margin:0;padding-left:18px}
+.t-wait{background:var(--acc-soft);color:#07503A}.t-clinic{background:var(--warn-soft);color:#5C3B00}.t-sos{background:var(--sos-soft);color:#7E1F17}
+/* showcard */
+.showcard{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);padding:22px 20px}
+.showcard .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:12px}
+.showcard .say{font:700 30px/1.4 var(--f-j)}
+.showcard .ro{font-size:12px;color:var(--sub);margin-bottom:10px}
+.showcard .ask,.showcard .say{word-break:auto-phrase}.showcard .ask{font:700 30px/1.4 var(--f-j);margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.showcard .meds{margin-top:18px;padding-top:18px;border-top:2px solid var(--ink)}
+.showcard .med-ja{font-size:30px;padding:10px 0;border-top:1px solid var(--line)}
+.showcard .med-ja:first-of-type{border-top:0}
+/* emergency */
+.emg{min-height:100dvh;background:var(--sos);color:#fff;padding:0 var(--pad) 40px;animation:in .2s var(--ease)}
+.emg .top{padding:0;color:#fff}.emg .back{color:#fff}
+.emg h1{font-size:15px;font-weight:600;margin:12px 0 0;opacity:.9}
+.big{display:block;margin:8px 0 4px;font-size:96px;line-height:1;font-weight:700;letter-spacing:-.04em;color:#fff;text-decoration:none}
+.emg .sub{font-size:15px;margin-bottom:24px}
+.callbtn{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:var(--r);background:#fff;color:var(--sos);font-weight:700;font-size:18px;text-decoration:none;margin-bottom:28px}
+.emg .c{display:block;padding:14px 16px;border:1px solid #ffffff66;border-radius:var(--r);margin-bottom:8px;color:#fff;text-decoration:none}
+.emg .c b{display:block;font-size:22px}.emg .c span{font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div id="chrome">
+    <div class="top">
+      <button class="back" id="back" hidden aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+      <button class="soslink sosB" data-sos id="sosBtn" style="display:flex;align-items:center;min-height:44px;padding:0 12px;margin-right:-12px;font-size:13px;font-weight:600;color:var(--sos)"><span class="sosdot"></span>Emergency</button>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+  <main id="view"></main>
+</div>
+<script src="../data.js"></script>
+<script>
+const H = window.HELP, $ = s => document.querySelector(s);
+const view = $('#view'), back = $('#back'), prog = $('#prog'), chrome = $('#chrome');
+const chev = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const S = { sel: new Set(), long: null }, stack = [];
+const steps = { q1: 1/4, q2: 2/4, q3: 3/4, result: 1, show: 1 };
+
+function go(name, push = true) {
+  if (push && cur) stack.push(cur);
+  cur = name; render();
+}
+let cur = null;
+function render() {
+  const emg = cur === 'emg';
+  chrome.style.display = emg ? 'none' : '';
+  back.hidden = cur === 'q1';
+  prog.style.width = (steps[cur] || 0) * 100 + '%';
+  view.innerHTML = V[cur]();
+  window.scrollTo(0, 0);
+  bind();
+}
+back.onclick = () => { if (stack.length) { cur = stack.pop(); render(); } };
+$('#sosBtn').onclick = () => { if (cur !== 'emg') go('emg'); };
+
+const V = {
+  q1: () => `<section class="scr">
+    <div class="kick">Sick in Japan?</div>
+    <h1>Right now, do you have any of these?</h1>
+    <p class="lead">Answer 3 quick questions. We'll point you to common medicines and a card to show the pharmacist.</p>
+    ${H.sos.map(t => `<button class="opt sos" data-act="emg">${esc(t)}${arrow}</button>`).join('')}
+    <button class="opt none" data-act="none">None of these</button>
+  </section>`,
+  q2: () => `<section class="scr">
+    <div class="kick">Question 2 of 3</div>
+    <h1>What are your symptoms?</h1>
+    <p class="lead">Pick all that apply.</p>
+    <div class="chips">${H.symptoms.map(s => `<button class="chip" data-sym="${s.id}" aria-pressed="${S.sel.has(s.id)}">${esc(s.en)}</button>`).join('')}</div>
+    <button class="btn acc" id="next2" ${S.sel.size ? '' : 'disabled'}>Continue</button>
+  </section>`,
+  q3: () => `<section class="scr">
+    <div class="kick">Question 3 of 3</div>
+    <h1>How long?</h1>
+    <p class="lead">How long have you felt unwell?</p>
+    <button class="opt" data-long="0">Less than 3 days${arrow}</button>
+    <button class="opt" data-long="1">3 days or more${arrow}</button>
+  </section>`,
+  result: () => {
+    const syms = H.symptoms.filter(s => S.sel.has(s.id));
+    return `<section class="scr">
+    ${S.long ? `<div class="band"><h2>Consider a clinic</h2>Feeling unwell for 3 days or more is a good reason to see a doctor.<ul>${H.clinic.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+    <div class="kick">${S.long ? 'If you also try medicine' : 'Your result'}</div>
+    <h1>Common choices at a pharmacy</h1>
+    ${syms.map(s => `<div class="sym">${esc(s.en)}</div><div class="card">
+      ${s.meds.map(m => `<div class="med"><div class="med-ja ja">${esc(m.ja)}</div><small>${esc(m.what)}</small><small>${esc(m.ing)}</small></div>`).join('')}
+      <div class="see"><b>See a doctor if:</b> ${esc(s.see)}</div></div>`).join('')}
+    <p class="disc">${esc(H.disclaimer)}</p>
+    <button class="btn acc" data-act="show">Show to pharmacist${arrow}</button>
+    <details><summary>Pharmacy phrases${chev}</summary>${H.phrases.map(p => `<div class="ph"><p class="en">${esc(p.en)}</p><p class="pj ja">${esc(p.ja)}</p><p class="ro">${esc(p.ro)}</p></div>`).join('')}</details>
+    <div class="tiers">
+      <div class="tier t-wait"><b>Fine to wait</b><ul>${H.wait.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      ${S.long ? '' : `<div class="tier t-clinic"><b>See a clinic</b><ul>${H.clinic.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`}
+      <div class="tier t-sos"><b>Call 119</b><ul>${H.sos.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+    </div>
+  </section>`;
+  },
+  show: () => {
+    const syms = H.symptoms.filter(s => S.sel.has(s.id));
+    const meds = [...new Set(syms.flatMap(s => s.meds.map(m => m.ja)))];
+    return `<section class="scr">
+    <div class="showcard">
+      <div class="lbl">Show this to the pharmacist</div>
+      ${syms.map(s => `<div class="say ja">${esc(s.say.ja)}</div><div class="ro">${esc(s.say.ro)}</div>`).join('')}
+      <div class="ask ja">${esc(H.ask.ja)}</div><div class="ro">${esc(H.ask.ro)}</div>
+      <div class="meds"><div class="lbl">Medicines I'm considering</div>${meds.map(m => `<div class="med-ja ja">${esc(m)}</div>`).join('')}</div>
+    </div>
+    <p class="disc">${esc(H.disclaimer)}</p>
+  </section>`;
+  },
+  emg: () => {
+    const [a, ...rest] = H.contacts;
+    return `<section class="emg">
+    <div class="top"><button class="back" data-act="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button></div>
+    <h1>Emergency</h1>
+    <a class="big" href="tel:${a.tel}">${esc(a.n)}</a>
+    <div class="sub">${esc(a.en)}. ${esc(a.sub)}</div>
+    <a class="callbtn" href="tel:${a.tel}">Call ${esc(a.n)}</a>
+    ${rest.map(c => `<a class="c" href="tel:${c.tel}"><b>${esc(c.n)}</b><span>${esc(c.en)} ${esc(c.sub)}</span></a>`).join('')}
+  </section>`;
+  }
+};
+function bind() {
+  view.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const a = b.dataset.act;
+    if (a === 'emg') go('emg'); else if (a === 'none') go('q2');
+    else if (a === 'show') go('show'); else if (a === 'back') back.onclick();
+  });
+  view.querySelectorAll('[data-sym]').forEach(b => b.onclick = () => {
+    const id = b.dataset.sym; S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id);
+    b.setAttribute('aria-pressed', S.sel.has(id)); $('#next2').disabled = !S.sel.size;
+  });
+  const n2 = $('#next2'); if (n2) n2.onclick = () => go('q3');
+  view.querySelectorAll('[data-long]').forEach(b => b.onclick = () => { S.long = b.dataset.long === '1'; go('result'); });
+}
+go('q1', false);
+</script>
+</body>
+</html>

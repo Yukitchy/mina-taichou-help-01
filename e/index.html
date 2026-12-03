@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Feeling sick in Japan?</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+:root{--r:14px;--m:20px}
+.app{padding:0 var(--m) 112px}
+.lab{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0}
+.rule{border:0;border-top:1px solid var(--ink);margin:0}
+header{padding-top:28px}
+h1{font-size:34px;line-height:1.08;font-weight:700;margin:10px 0 10px;letter-spacing:-.03em}
+.lede{margin:0 0 20px;color:var(--sub);font-size:16px}
+.search{position:relative;display:block}
+.search svg{position:absolute;left:14px;top:50%;margin-top:-9px;width:18px;height:18px;stroke:var(--sub);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.search input{width:100%;min-height:52px;border:1px solid var(--ink);border-radius:var(--r);background:#fff;padding:0 14px 0 42px;font:16px var(--f-b);color:var(--ink);outline:0}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chip{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,border-color .2s}
+.chip .ja{font-size:12px;color:var(--sub)}
+.chip svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;display:none}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip[aria-pressed=true] .ja{color:#ffffffcc}
+.chip[aria-pressed=true] svg{display:block}
+.chip.dim{opacity:.35}
+#res{margin-top:28px}
+.hint{color:var(--sub);font-size:14px;margin:0;padding:14px 0;border-top:1px solid var(--ink)}
+.sym{border-top:1px solid var(--ink);padding:14px 0 18px;animation:in .2s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.sym-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sym-h h2{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.sym-h h2 .ja{letter-spacing:0;text-transform:none;font-weight:500;color:var(--sub);margin-left:8px}
+.sel{min-height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--acc)}
+.meds{list-style:none;margin:6px 0 0;padding:0}
+.meds li{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.meds li:first-child{border-top:0}
+.med-ja{font:700 20px/1.3 var(--f-j);word-break:keep-all;overflow-wrap:anywhere}
+.med-en{font-size:14px;color:var(--ink)}
+.med-en small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.see{margin:8px 0 0;padding-left:12px;border-left:3px solid var(--warn);font-size:14px}
+.see b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--warn);display:block}
+.res-disc{padding-top:12px;border-top:1px solid var(--ink)}
+section.ch{margin-top:44px}
+section.ch>.lab{margin-bottom:10px}
+section.ch>.rule{margin-bottom:6px}
+.ph{padding:12px 0;border-top:1px solid var(--line)}
+.ph:first-of-type{border-top:0}
+.ph .en{font-size:14px;color:var(--sub)}
+.ph .jp{font:700 20px/1.35 var(--f-j);margin-top:2px}
+.ph .ro{font-size:12px;color:var(--sub);margin-top:2px}
+.tier{padding:4px 0 4px 12px;border-left:3px solid;margin:16px 0 0}
+.tier h3{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.tier ul{margin:0;padding-left:18px;font-size:15px}
+.t-wait{border-color:var(--acc)}.t-wait h3{color:var(--acc)}
+.t-clinic{border-color:var(--warn)}.t-clinic h3{color:var(--warn)}
+.t-sos{border-color:var(--sos)}.t-sos h3{color:var(--sos)}
+.ct{display:grid;gap:2px;min-height:44px;padding:14px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.ct .n{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.ct .e{font-weight:600;font-size:15px}.ct .s{font-size:12px;color:var(--sub)}
+.ct.red .n{color:var(--sos)}
+.ct:first-of-type{border-top:0}
+.bar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:440px;display:flex;gap:10px;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--ink);z-index:5}
+.bar button,.bar a{min-height:52px;border-radius:var(--r);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff}
+.b-show{flex:1;background:var(--acc)}
+.b-show[aria-disabled=true]{background:var(--line);color:var(--sub)}
+.b-sos{width:96px;background:var(--sos)}
+.show{position:fixed;inset:0;z-index:10;background:#fff;color:var(--ink);overflow:auto;display:none}
+.show.open{display:block;animation:in .2s var(--ease)}
+.show-in{max-width:440px;margin:0 auto;padding:16px var(--m) 40px}
+.show-top{display:flex;justify-content:space-between;align-items:center}
+.close{min-height:44px;padding:0 4px;font-weight:600;color:var(--sub)}
+.say{font:700 32px/1.3 var(--f-j);margin:0}
+.say-ro{font-size:12px;color:var(--sub);margin:2px 0 10px}
+.ask{font:700 28px/1.35 var(--f-j);text-wrap:balance;margin:20px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+.show .med-ja{font-size:28px;padding:12px 0 0}
+.show .mlist{margin:8px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.show .mlist li{padding-bottom:12px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <p class="lab">Pharmacy guide · Japan</p>
+  <h1>Feeling sick in Japan?</h1>
+  <p class="lede">Pick what hurts. See common medicines and show your phone to the pharmacist.</p>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Type a symptom — fever, throat, 熱…" autocomplete="off" enterkeyhint="search" aria-label="Search symptoms"></label>
+  <ul class="chips" id="chips"></ul>
+</header>
+
+<div id="res" aria-live="polite"></div>
+
+<section class="ch" id="phrases"><p class="lab">Phrases</p><hr class="rule"><div id="ph"></div></section>
+<section class="ch" id="doctor"><p class="lab">When to see a doctor</p><hr class="rule" id="tiers"></section>
+<section class="ch" id="emergency"><p class="lab">Emergency</p><hr class="rule"><div id="ct"></div></section>
+<section class="ch" id="disc"><p class="lab">Disclaimer</p><hr class="rule"><p class="disc" id="d0"></p></section>
+
+<div class="bar">
+  <button class="b-show" id="go" aria-disabled="true">Show to pharmacist (0)</button>
+  <button class="b-sos" data-sos>SOS</button>
+</div>
+
+<div class="show" id="show" role="dialog" aria-modal="true" aria-label="Show to pharmacist">
+  <div class="show-in showcard" id="sc"></div>
+</div>
+</div>
+
+<script src="../data.js"></script>
+<script>
+const H=window.HELP,$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sel=new Set();let q='';
+const CK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+
+const hit=s=>{const t=q.trim().toLowerCase();return t&&[s.en,s.ja,s.id,...s.meds.map(m=>m.ja)].some(x=>x.toLowerCase().includes(t))};
+
+function chips(){
+  $('#chips').innerHTML=H.symptoms.map(s=>`<li><button class="chip${q.trim()&&!hit(s)&&!sel.has(s.id)?' dim':''}" data-chip="${s.id}" aria-pressed="${sel.has(s.id)}">${CK}${esc(s.en)} <span class="ja">${esc(s.ja)}</span></button></li>`).join('');
+}
+function results(){
+  const list=H.symptoms.filter(s=>sel.has(s.id)||hit(s));
+  const disc=`<p class="disc res-disc">${esc(H.disclaimer)}</p>`;
+  if(!list.length){$('#res').innerHTML=q.trim()?`<p class="hint">No match. Try “fever”, “throat” or 熱.</p>`:`<p class="hint">Nothing selected yet. Tap a symptom above.</p>`;return}
+  $('#res').innerHTML=list.map(s=>`<article class="sym" id="s-${s.id}">
+    <div class="sym-h"><h2>${esc(s.en)}<span class="ja">${esc(s.ja)}</span></h2><button class="sel" data-sel="${s.id}">${sel.has(s.id)?'Selected':'Add to list'}</button></div>
+    <ul class="meds">${s.meds.map(m=>`<li><span class="med-ja">${esc(m.ja)}</span><span class="med-en">${esc(m.what)}<small>${esc(m.ing)}</small></span></li>`).join('')}</ul>
+    <p class="see"><b>See a doctor if</b>${esc(s.see)}</p></article>`).join('')+disc;
+}
+function bar(){const n=sel.size;const b=$('#go');b.textContent=`Show to pharmacist (${n})`;b.setAttribute('aria-disabled',n?'false':'true')}
+function toggle(id){sel.has(id)?sel.delete(id):sel.add(id);chips();results();bar()}
+
+function card(){
+  const ss=H.symptoms.filter(s=>sel.has(s.id)),seen=new Set(),meds=[];
+  ss.forEach(s=>s.meds.forEach(m=>{if(!seen.has(m.ja)){seen.add(m.ja);meds.push(m)}}));
+  $('#sc').innerHTML=`<div class="show-top"><p class="lab">Show this to the pharmacist</p><button class="close" id="x">Close</button></div>
+  <div style="margin-top:16px">${ss.map(s=>`<p class="say">${esc(s.say.ja)}</p><p class="say-ro">${esc(s.say.ro)}</p>`).join('')}</div>
+  <p class="ask">${esc(H.ask.ja)}</p><p class="say-ro">${esc(H.ask.ro)}</p>
+  <p class="lab" style="margin-top:20px;color:var(--sub)">I was thinking of</p>
+  <ul class="mlist">${meds.map(m=>`<li><div class="med-ja">${esc(m.ja)}</div></li>`).join('')}</ul>
+  <p class="disc" style="margin-top:18px">${esc(H.disclaimer)}</p>`;
+  $('#show').classList.add('open');$('#show').scrollTop=0;document.body.style.overflow='hidden';
+}
+function closeCard(){$('#show').classList.remove('open');document.body.style.overflow=''}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-chip]');if(c)return toggle(c.dataset.chip);
+  const s=e.target.closest('[data-sel]');if(s)return toggle(s.dataset.sel);
+  if(e.target.closest('#go')){if(sel.size)card();return}
+  if(e.target.closest('#x'))return closeCard();
+  if(e.target.closest('[data-sos]'))$('#emergency').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('#q').addEventListener('input',e=>{q=e.target.value;chips();results()});
+
+$('#ph').innerHTML=H.phrases.map(p=>`<div class="ph"><div class="en">${esc(p.en)}</div><div class="jp">${esc(p.ja)}</div><div class="ro">${esc(p.ro)}</div></div>`).join('');
+$('#tiers').insertAdjacentHTML('afterend',[['wait','Wait and rest',H.wait],['clinic','See a doctor',H.clinic],['sos','Call 119',H.sos]].map(([k,t,a])=>`<div class="tier t-${k}"><h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''));
+$('#ct').innerHTML=H.contacts.map(c=>`<a class="ct${c.sos?' red':''}" href="tel:${esc(c.tel)}"><span class="n">${esc(c.n)}</span><span class="e">${esc(c.en)}</span><span class="s">${esc(c.sub)}</span></a>`).join('');
+$('#d0').textContent=H.disclaimer;
+chips();results();bar();
+</script>
+</body>
+</html>

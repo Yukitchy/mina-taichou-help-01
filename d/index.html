@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Pharmacy Helper Japan</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+:root{--r:14px;--px:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px var(--px) 4px}
+header h1{font-size:18px;font-weight:700}
+header p{margin:0;font-size:13px;color:var(--sub)}
+.sos-btn{flex:none;min-height:44px;min-width:64px;padding:0 16px;border-radius:var(--r);background:var(--sos);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;letter-spacing:.04em}
+.showcard{position:relative;margin:12px var(--px) 0;padding:16px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);min-height:200px}
+.showcard .top{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-6px 0 6px}
+.showcard .lab{font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.06em;text-transform:uppercase}
+.fs-btn{display:flex;align-items:center;gap:6px;min-height:44px;margin-right:-8px;padding:0 8px;font-size:13px;font-weight:600;color:var(--acc)}
+.fs-btn svg,.x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.showcard .body{max-height:46dvh;overflow-y:auto;overscroll-behavior:contain}
+.body{transition:opacity .15s var(--ease)}.body.out{opacity:0}
+.ph{display:flex;align-items:center;min-height:130px;font-size:18px;color:var(--sub)}
+.say,.ask,.big{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.say{font:700 28px/1.4 var(--f-j);margin:0}
+.ro{font-size:12px;color:var(--sub);margin:2px 0 10px}
+.ask{font:500 28px/1.4 var(--f-j);margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.meds{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.med-ja{font:700 28px/1.35 var(--f-j);padding:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--px)}
+h2.sec{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:0;padding:0 var(--px)}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:var(--r);font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pick{margin-top:20px}.pick h2{margin-bottom:10px}
+.info{margin:14px var(--px) 0;padding:0}
+.info ul{list-style:none;margin:0 0 10px;padding:0;font-size:13px;color:var(--sub)}
+.info li{padding:6px 0;border-bottom:1px solid var(--line)}
+.info li b{color:var(--ink);font-weight:600}
+.disc{margin:12px var(--px) 0}
+section.blk{margin-top:32px}
+section.blk>h2.sec{margin-bottom:10px}
+.ph-list{padding:0 var(--px);display:grid;gap:8px}
+.phr{display:block;width:100%;text-align:left;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);min-height:44px}
+.phr b{display:block;font-weight:600;font-size:15px}.phr span{font-size:12px;color:var(--sub)}
+.lvl{margin:0 var(--px) 8px;padding:12px 14px;border-radius:var(--r);font-size:14px}
+.lvl h3{font-size:14px;margin-bottom:4px}.lvl ul{margin:0;padding-left:18px}
+.lvl.g{background:var(--acc-soft)}.lvl.g h3{color:var(--acc)}
+.lvl.y{background:var(--warn-soft)}.lvl.y h3{color:var(--warn)}
+.lvl.r{background:var(--sos-soft)}.lvl.r h3{color:var(--sos)}
+.sees{margin:0 var(--px) 12px;font-size:13px;color:var(--sub)}
+.sees p{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}.sees b{color:var(--ink)}
+.tel{display:block;margin:0 var(--px) 8px;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;min-height:44px}
+.tel.sos{background:var(--sos);border-color:var(--sos);color:#fff}
+.tel strong{font-size:22px;font-weight:700;display:block}.tel em{font-style:normal;font-size:14px;font-weight:600}.tel small{display:block;font-size:12px;opacity:.85}
+footer{height:40px}
+.fs{position:fixed;inset:0;z-index:10;background:#fff;color:var(--ink);display:none;overflow:auto;padding:16px var(--px) 40px;opacity:0;transition:opacity .2s var(--ease)}
+.fs.on{display:block}.fs.in{opacity:1}
+.fs .x{display:flex;align-items:center;gap:6px;margin:-8px -8px 8px auto;min-height:44px;padding:0 8px;font-size:14px;font-weight:600}
+.fs .body{max-height:none}.fs .say{font-size:38px}.fs .ask{font-size:34px}.fs .med-ja{font-size:36px}.fs .ro{font-size:14px}
+.fs .big{font:700 40px/1.4 var(--f-j);margin:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<div class="app">
+<header><div><h1>Pharmacy Helper</h1><p>Feeling sick in Japan? Show this to the pharmacist.</p></div>
+<a class="sos-btn" href="#emergency" data-sos>SOS</a></header>
+
+<div class="showcard" id="card" aria-live="polite">
+ <div class="top"><span class="lab">Show this to the staff</span>
+ <button class="fs-btn" id="fs-open" type="button">Full screen
+ <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+ <div class="body" id="cardbody"></div>
+</div>
+<div class="info" id="info"></div>
+<p class="disc" id="disc"></p>
+
+<div class="pick"><h2 class="sec">Tap your symptoms</h2><div class="chips" id="chips" style="margin-top:10px"></div></div>
+
+<section class="blk"><h2 class="sec">Phrases</h2><div class="ph-list" id="phrases"></div></section>
+<section class="blk"><h2 class="sec">When to see a doctor</h2><div class="sees" id="sees"></div><div id="levels"></div></section>
+<section class="blk" id="emergency"><h2 class="sec">Emergency</h2><div id="contacts"></div></section>
+<footer></footer>
+</div>
+<div class="fs" id="fs" role="dialog" aria-modal="true"><button class="x" id="fs-close" type="button">Close
+<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="fsbody"></div></div>
+<script src="../data.js"></script>
+<script>
+(function(){
+var H=window.HELP,$=function(i){return document.getElementById(i)};
+var sel=[];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function picked(){return H.symptoms.filter(function(s){return sel.indexOf(s.id)>-1})}
+function meds(list){var seen={},out=[];list.forEach(function(s){s.meds.forEach(function(m){if(!seen[m.ja]){seen[m.ja]=1;out.push(m)}})});return out}
+function cardHTML(){
+ var p=picked();
+ if(!p.length)return '<div class="ph">Tap your symptoms below</div>';
+ return p.map(function(s){return '<p class="say ja">'+esc(s.say.ja)+'</p><p class="ro">'+esc(s.say.ro)+'</p>'}).join('')+
+  '<p class="ask ja">'+esc(H.ask.ja)+'</p><p class="ro">'+esc(H.ask.ro)+'</p>'+
+  '<ul class="meds">'+meds(p).map(function(m){return '<li class="med-ja">'+esc(m.ja)+'</li>'}).join('')+'</ul>';
+}
+function infoHTML(){
+ var p=picked();if(!p.length)return '';
+ return '<ul>'+meds(p).map(function(m){return '<li><b class="ja">'+esc(m.ja)+'</b> '+esc(m.what)+' · '+esc(m.ing)+'</li>'}).join('')+'</ul>';
+}
+function render(){
+ var b=$('cardbody');b.classList.add('out');
+ setTimeout(function(){
+  b.innerHTML=cardHTML();$('info').innerHTML=infoHTML();
+  $('disc').textContent=H.disclaimer;
+  var p=picked();
+  $('sees').innerHTML=p.map(function(s){return '<p><b>'+esc(s.en)+':</b> '+esc(s.see)+'</p>'}).join('');
+  b.classList.remove('out');
+ },150);
+}
+function chips(){
+ $('chips').innerHTML=H.symptoms.map(function(s){return '<button class="chip" type="button" aria-pressed="false" data-id="'+s.id+'">'+esc(s.en)+'</button>'}).join('');
+ $('chips').addEventListener('click',function(e){
+  var c=e.target.closest('.chip');if(!c)return;
+  var i=sel.indexOf(c.dataset.id);
+  if(i>-1)sel.splice(i,1);else sel.push(c.dataset.id);
+  c.setAttribute('aria-pressed',i<0);render();
+ });
+}
+function open(html){$('fsbody').innerHTML=html;var f=$('fs');f.classList.add('on');f.offsetWidth;f.classList.add('in');f.scrollTop=0;$('fs-close').focus()}
+function close(){var f=$('fs');f.classList.remove('in');setTimeout(function(){f.classList.remove('on')},200)}
+chips();
+$('phrases').innerHTML=H.phrases.map(function(p,i){return '<button class="phr" type="button" data-i="'+i+'"><b>'+esc(p.en)+'</b><span class="ja">'+esc(p.ja)+'</span></button>'}).join('');
+$('phrases').addEventListener('click',function(e){var b=e.target.closest('.phr');if(!b)return;var p=H.phrases[b.dataset.i];
+ open('<p class="big ja">'+esc(p.ja)+'</p><p class="ro">'+esc(p.ro)+'</p>')});
+$('levels').innerHTML=
+ '<div class="lvl g"><h3>You can wait</h3><ul>'+H.wait.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
+ '<div class="lvl y"><h3>See a doctor</h3><ul>'+H.clinic.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
+ '<div class="lvl r"><h3>Call 119 now</h3><ul>'+H.sos.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
+$('contacts').innerHTML=H.contacts.map(function(c){return '<a class="tel'+(c.sos?' sos':'')+'" href="tel:'+esc(c.tel)+'"><strong>'+esc(c.n)+'</strong><em>'+esc(c.en)+'</em><small>'+esc(c.sub)+'</small></a>'}).join('');
+$('fs-open').onclick=function(){open(cardHTML())};
+$('fs-close').onclick=close;
+$('fs').addEventListener('click',function(e){if(e.target.id==='fs')close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+render();
+})();
+</script></body></html>

@@ -1,0 +1,11 @@
+def run(pg, shot):
+    pg.wait_for_selector('[data-chip=fever]')
+    shot('e_01_first')
+    pg.fill('#q', '熱'); shot('e_02_search_ja')
+    pg.fill('#q', '')
+    pg.click('[data-chip=fever]'); pg.click('[data-chip=throat]')
+    pg.wait_for_timeout(300); shot('e_03_results')
+    pg.click('[data-sos]'); pg.wait_for_timeout(700); shot('e_04_sos')
+    pg.evaluate('scrollTo(0,0)')
+    pg.click('#go'); pg.wait_for_selector('.showcard', state='visible'); pg.wait_for_timeout(300)
+    shot('e_05_showcard')
